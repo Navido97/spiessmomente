@@ -39,7 +39,7 @@ Die Farben aus Flyer und Logo stehen oben in `css/style.css`.
 5. Bildrechte und Einwilligung der abgebildeten Personen klären.
 6. Nach dem Livegang: Google Search Console einrichten, Sitemap einreichen und ein Google-Unternehmensprofil als Betrieb mit Einzugsgebiet anlegen.
 
-Preis, Pakete und FAQ stehen in `index.html` doppelt: sichtbar und im Block `application/ld+json`. Änderungen immer an beiden Stellen machen.
+Pakete und FAQ stehen in `index.html` doppelt: sichtbar und im Block `application/ld+json`. Änderungen immer an beiden Stellen machen.
 
 ## Google Analytics und Google Ads
 

@@ -85,17 +85,19 @@
 
   const rules = {
     name: (v) => v ? '' : 'Bitte geben Sie Ihren Namen ein.',
-    email: (v) => !v ? 'Bitte geben Sie Ihre E-Mail-Adresse ein.'
-      : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Bitte prüfen Sie die E-Mail-Adresse, z. B. name@beispiel.de.',
-    telefon: (v) => !v || (/^[+\d\s()\/.-]+$/.test(v) && v.replace(/\D/g, '').length >= 6) ? '' : 'Bitte prüfen Sie die Telefonnummer.',
+    kontakt: (v) => {
+      if (!v) return 'Bitte geben Sie eine Telefonnummer oder E-Mail-Adresse ein.';
+      const mail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+      const tel = /^[+\d\s()\/.-]+$/.test(v) && v.replace(/\D/g, '').length >= 6;
+      if (mail || tel) return '';
+      return v.includes('@') ? 'Bitte prüfen Sie die E-Mail-Adresse, z. B. name@beispiel.de.' : 'Bitte prüfen Sie die Telefonnummer oder E-Mail-Adresse.';
+    },
     datum: (v, el) => el.validity.badInput ? 'Bitte geben Sie ein vollständiges, gültiges Datum ein.'
       : !v ? 'Bitte wählen Sie ein Datum.'
       : v < today() ? 'Das Datum darf nicht in der Vergangenheit liegen.' : '',
-    ort: (v) => v ? '' : 'Bitte geben Sie den Ort der Feier ein.',
-    personen: (v, el) => !v && !el.validity.badInput ? 'Bitte geben Sie die Personenzahl ein.'
-      : /^\d+$/.test(v) && Number(v) >= 1 ? '' : 'Bitte geben Sie eine ganze Zahl ab 1 ein.',
-    paket: (v) => v ? '' : 'Bitte wählen Sie ein Paket.'
+    personen: (v, el) => (!v && !el.validity.badInput) || (/^\d+$/.test(v) && Number(v) >= 1) ? '' : 'Bitte geben Sie eine ganze Zahl ab 1 ein.'
   };
+  const mehr = $('#mehr');
   const check = (name) => {
     const el = f[name];
     const msg = rules[name](el.value.trim(), el);
@@ -125,11 +127,12 @@
     const bad = Object.keys(rules).filter((name) => !check(name));
     if (bad.length) {
       // erstes fehlerhaftes Feld in Formularreihenfolge
+      if (mehr.contains(f[bad[0]])) mehr.open = true;
       f[bad[0]].focus();
       return;
     }
     // Livebetrieb: erst nach erfolgreichem Versand auslösen. Keine persönlichen Angaben übergeben.
-    track('generate_lead', { paket: f.paket.value, anlass: f.anlass.value || 'keine Angabe' });
+    track('generate_lead', { paket: f.paket.value || 'keine Angabe', anlass: f.anlass.value || 'keine Angabe' });
     form.reset();
     const strong = document.createElement('strong');
     strong.textContent = 'Demo: Ihre Anfrage wurde nicht versendet.';
@@ -141,8 +144,8 @@
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-paket],[data-anlass]');
     if (!a) return;
-    if (a.dataset.paket) { f.paket.value = a.dataset.paket; check('paket'); }
-    if (a.dataset.anlass) f.anlass.value = a.dataset.anlass;
+    if (a.dataset.paket) { f.paket.value = a.dataset.paket; }
+    if (a.dataset.anlass) { f.anlass.value = a.dataset.anlass; mehr.open = true; }
     status.textContent = '';
   });
 })();

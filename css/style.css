@@ -60,10 +60,12 @@ h2{font-size:clamp(2.75rem,1.9rem + 4vw,5.25rem)}
 #nav .btn{min-height:44px;padding:.4rem 1.2rem;font-size:1rem}
 
 /* Hero */
-.hero{--leiste:58px;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100svh - var(--top));background:radial-gradient(90% 50% at 50% 30%,#8c1a08 0,#3b0d05 50%,var(--schwarz) 100%)}
+.hero{--leiste:58px;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100svh - var(--top));background:var(--schwarz)}
 .hero-media{position:absolute;inset:0 0 var(--leiste);z-index:-2}
-.hero-media>img{position:absolute;top:-3%;left:50%;width:auto;height:80%;max-width:none;transform:translateX(-50%)}
-.hero-media video{width:100%;height:100%;object-fit:cover}
+.hero-media>*{position:absolute;top:0;right:0;width:100%;height:auto;max-width:none}
+.hero-media video{height:100%;object-fit:cover}
+.hero-media::after{content:"";position:absolute;top:0;left:45%;width:55%;height:100%;background:radial-gradient(50% 45% at 62% 45%,rgb(255 90 20 / .5),transparent);mix-blend-mode:screen;animation:glut 3.2s ease-in-out infinite alternate}
+@keyframes glut{from{opacity:.25}to{opacity:1}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--schwarz) 38%,rgb(10 6 5 / .8) 52%,transparent 78%)}
 .embers{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
 .hero-text{padding-block:2rem 1.5rem}
@@ -131,14 +133,12 @@ h1 .lead{display:block;margin-top:.9rem;font:400 1.25rem/1.35 Barlow,system-ui,s
 .steps h3{font-size:clamp(2.2rem,1.8rem + 1.2vw,3rem);padding-top:.35rem}
 .steps p{margin-top:.6rem;max-width:34ch}
 
-/* Preis */
-.preis{background:var(--gold);color:var(--schwarz);padding-block:clamp(3.5rem,7vw,6rem)}
-.preis-in{display:grid;gap:1.75rem;align-items:end}
-.preis img{width:min(100%,420px);height:auto}
-.preis h2{color:inherit;font-size:clamp(1.8rem,1.4rem + 1.6vw,2.6rem);line-height:1}
-.preis h2 span{display:block}
-.preis strong{display:block;font-size:clamp(8rem,38vw,17rem);line-height:.76;margin:.08em 0 .1em -.03em;white-space:nowrap}
-.preis p{font-size:1.25rem;line-height:1.45;max-width:36ch;margin-bottom:1.5rem}
+/* Angebot */
+.angebot{background:var(--gold);color:var(--schwarz);padding-block:clamp(3.5rem,7vw,6rem)}
+.angebot-in{display:grid;gap:2rem;align-items:center}
+.angebot h2{color:inherit}
+.angebot p{margin:1rem 0 1.5rem;max-width:36ch;font-size:1.25rem;line-height:1.45}
+.angebot img{width:min(100%,420px);height:auto}
 
 /* Galerie */
 .galerie{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:2rem}
@@ -181,6 +181,13 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);outline-of
 [aria-invalid=true]{border-color:var(--fehler)}
 .err{margin-top:.4rem;font-weight:600;font-size:1rem;color:var(--fehler)}
 form .btn{width:100%}
+.mehr{border-block:2px solid var(--rauch)}
+.mehr summary{display:flex;align-items:center;gap:.5rem;min-height:56px;font-weight:600;color:var(--weiss);cursor:pointer;list-style:none}
+.mehr summary::-webkit-details-marker{display:none}
+.mehr summary::after{content:"+";margin-left:auto;font:700 2rem/.8 var(--display);color:var(--orange)}
+.mehr[open] summary::after{content:"–"}
+.mehr summary:hover{color:var(--gold)}
+.mehr-felder{display:grid;gap:1.25rem;padding-block:.5rem 1.5rem}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .status:empty{margin-top:-1.25rem}
 .status:not(:empty){padding:1.1rem 1.25rem;border-radius:var(--r);background:var(--gold);color:var(--schwarz)}
@@ -235,14 +242,15 @@ mark{background:var(--gold);color:var(--schwarz);padding:.1em .3em;border-radius
   html:not(.js) #nav{display:none}
 }
 @media (min-width:600px){
+  .mehr-felder{grid-template-columns:1fr 1fr}
   form{grid-template-columns:1fr 1fr;padding:2rem}
   .wide{grid-column:1/-1}
   form .btn{width:auto}
 }
 @media (min-width:768px){
-  .hero{min-height:min(calc(100svh - var(--top)),940px);background:radial-gradient(55% 75% at 74% 48%,#9a1d08 0,#3b0d05 55%,var(--schwarz) 100%)}
-  .hero::before{background:linear-gradient(to right,var(--schwarz) 12%,rgb(10 6 5 / .75) 45%,transparent 68%)}
-  .hero-media>img{top:3%;left:auto;right:clamp(-5rem,calc(24vw - 13rem),9rem);height:94%;transform:none}
+  .hero{min-height:min(calc(100svh - var(--top)),940px)}
+  .hero::before{background:linear-gradient(to right,var(--schwarz) 22%,rgb(10 6 5 / .6) 44%,transparent 62%)}
+  .hero-media>img{right:-17vw;width:auto;height:100%;-webkit-mask:linear-gradient(to right,transparent,#000 9%);mask:linear-gradient(to right,transparent,#000 9%)}
   .hero-text{margin-block:auto}
   h1 .slogan{max-width:7.2ch;font-size:5.5rem}
   h1 .slogan br{display:none}
@@ -256,21 +264,21 @@ mark{background:var(--gold);color:var(--schwarz);padding:.1em .3em;border-radius
   .paket-hot>img{aspect-ratio:auto;contain:size}
   .anlaesse{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem}
   .anlaesse a{font-size:2.6rem}
-  .preis img{grid-column:1/-1}
   .paket-hot .paket-text{padding:2.5rem}
   .paket-hot h3{font-size:3.6rem}
   .wahl{grid-template-columns:1fr 1fr;gap:2.5rem}
+  .angebot-in{grid-template-columns:1.2fr 1fr;gap:3rem}
+  .angebot img{width:100%;max-width:520px;justify-self:end}
   .steps{grid-template-columns:repeat(3,1fr);gap:2rem}
   .steps::before{left:-10px;right:-10px;top:25px;bottom:auto;width:auto;height:6px;background:linear-gradient(#8b817a,#f2ebe4,#8b817a);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%)}
   .steps li{padding:5rem 0 0}
-  .preis-in{grid-template-columns:auto 1fr;gap:2.5rem 3rem}
-  .preis strong{font-size:clamp(11rem,24vw,20rem)}
   .footer-grid{grid-template-columns:2fr 1.4fr 1fr}
 }
 @media (min-width:1000px){
   :root{--top:76px}
   .logo{font-size:1.9rem}
   .logo img{height:64px}
+  .hero-media>img{right:0;height:112%}
   h1 .slogan{max-width:none;font-size:clamp(5.5rem,min(9.6vw,18svh),9.5rem)}
   h1 .slogan br{display:inline}
   .pakete{grid-template-columns:1.6fr 1fr}
@@ -279,9 +287,6 @@ mark{background:var(--gold);color:var(--schwarz);padding:.1em .3em;border-radius
   .paket-hot .paket-text{justify-content:flex-end;padding:3rem 2.5rem}
   .paket-hot h3{font-size:clamp(3.4rem,4.6vw,4.4rem)}
   .paket-hot .btn{margin-top:.5rem}
-  .preis-in{grid-template-columns:auto 1fr 1.15fr}
-  .preis img{grid-column:auto}
-  .preis strong{font-size:clamp(11rem,19vw,16rem)}
   .anlass-grid,.faq-grid{grid-template-columns:1fr 1.5fr;gap:4rem}
   .galerie{grid-template-columns:repeat(4,1fr)}
   .galerie .g-big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;contain:size}
