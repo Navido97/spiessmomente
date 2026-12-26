@@ -1,0 +1,11 @@
+# Kein Build-Schritt: Netlify liefert das Projektverzeichnis direkt aus.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Demo: vor dem Livegang zusammen mit den robots-Metatags entfernen
+    X-Robots-Tag = "noindex, nofollow"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
