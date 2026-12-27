@@ -11,15 +11,14 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/passion-one-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<script src="js/analytics.js" defer></script>
-<link rel="canonical" href="https://navido97.github.io/spiessmomente/">
+<link rel="canonical" href="https://spiessmomente.de/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="Spiessmomente">
 <meta property="og:title" content="Döner-Partyservice für Hamburg und Umgebung">
 <meta property="og:description" content="Mobiler Döner-Partyservice für Hamburg und Umgebung: Dönergrill, Spieß und Dönermeister für Ihre Feier. Drei Pakete, individuelles Angebot.">
-<meta property="og:url" content="https://navido97.github.io/spiessmomente/">
-<meta property="og:image" content="https://navido97.github.io/spiessmomente/assets/img/vorschau.jpg">
+<meta property="og:url" content="https://spiessmomente.de/">
+<meta property="og:image" content="https://spiessmomente.de/assets/img/vorschau.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Gegrillter Dönerspieß mit dem Logo von Spiessmomente">
@@ -31,25 +30,25 @@
  "@graph": [
   {
    "@type": "WebSite",
-   "@id": "https://navido97.github.io/spiessmomente/#website",
-   "url": "https://navido97.github.io/spiessmomente/",
+   "@id": "https://spiessmomente.de/#website",
+   "url": "https://spiessmomente.de/",
    "name": "Spiessmomente",
    "inLanguage": "de",
    "publisher": {
-    "@id": "https://navido97.github.io/spiessmomente/#betrieb"
+    "@id": "https://spiessmomente.de/#betrieb"
    }
   },
   {
    "@type": "LocalBusiness",
-   "@id": "https://navido97.github.io/spiessmomente/#betrieb",
+   "@id": "https://spiessmomente.de/#betrieb",
    "name": "Spiessmomente",
    "description": "Mobiler Döner-Partyservice für Hamburg und Umgebung. Familienbetrieb ohne Ladengeschäft, Termine nach Buchung.",
    "slogan": "Wir bringen den Spieß zur Party.",
-   "url": "https://navido97.github.io/spiessmomente/",
+   "url": "https://spiessmomente.de/",
    "telephone": "+491794798596",
    "email": "doener.party@web.de",
-   "logo": "https://navido97.github.io/spiessmomente/assets/img/logo.webp",
-   "image": "https://navido97.github.io/spiessmomente/assets/img/vorschau.jpg",
+   "logo": "https://spiessmomente.de/assets/img/logo.webp",
+   "image": "https://spiessmomente.de/assets/img/vorschau.jpg",
    "areaServed": [
     {
      "@type": "City",
@@ -64,11 +63,11 @@
   },
   {
    "@type": "Service",
-   "@id": "https://navido97.github.io/spiessmomente/#service",
+   "@id": "https://spiessmomente.de/#service",
    "serviceType": "Döner-Catering",
    "name": "Döner-Partyservice für Hamburg und Umgebung",
    "provider": {
-    "@id": "https://navido97.github.io/spiessmomente/#betrieb"
+    "@id": "https://spiessmomente.de/#betrieb"
    },
    "areaServed": [
     {
@@ -111,7 +110,7 @@
   },
   {
    "@type": "FAQPage",
-   "@id": "https://navido97.github.io/spiessmomente/#faq",
+   "@id": "https://spiessmomente.de/#faq",
    "mainEntity": [
     {
      "@type": "Question",
@@ -361,11 +360,14 @@
         <p class="sub">Termine sind jederzeit nach Buchung möglich. Lieber direkt sprechen?</p>
         <p class="direkt"><a href="tel:+491794798596">0179 4798596</a><a class="mail" href="mailto:doener.party@web.de">doener.party@web.de</a></p>
       </div>
-      <!-- DEMO: main.js prüft nur die Eingaben, es wird nichts versendet oder gespeichert.
-           Für den Livebetrieb mit Netlify siehe README.md. -->
-      <form id="formular" novalidate>
+      <!-- Netlify Forms: name, data-netlify und form-name nicht ändern, sonst wird das Formular nicht erkannt.
+           Neue Felder brauchen ein name-Attribut. Empfänger werden in Netlify unter Forms eingestellt. -->
+      <form id="formular" name="anfrage" method="POST" action="/danke.html" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="anfrage">
+        <input type="hidden" name="subject" data-remove-prefix value="Neue Anfrage über spiessmomente.de">
+        <input type="hidden" name="email" value="">
+        <p hidden><label>Bitte leer lassen <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <p class="hint wide">Nur die Felder mit <span class="req">*</span> sind nötig.</p>
-        <noscript><p class="wide">Das Formular benötigt JavaScript. Bitte rufen Sie uns an: 0179 4798596</p></noscript>
         <div class="field "><label for="name">Name <span class="req" aria-hidden="true">*</span></label><input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err"><p class="err" id="name-err" hidden></p></div>
         <div class="field "><label for="kontakt">Telefon oder E-Mail <span class="req" aria-hidden="true">*</span></label><input id="kontakt" name="kontakt" type="text" autocapitalize="none" spellcheck="false" required aria-describedby="kontakt-err"><p class="err" id="kontakt-err" hidden></p></div>
         <div class="field "><label for="datum">Datum der Feier <span class="req" aria-hidden="true">*</span></label><input id="datum" name="datum" type="date" required aria-describedby="datum-err"><p class="err" id="datum-err" hidden></p></div>
@@ -381,7 +383,8 @@
           </div>
         </details>
         <div class="wide">
-          <button class="btn btn-fire" type="submit" disabled>Anfrage absenden</button>
+          <button class="btn btn-fire" type="submit">Anfrage absenden</button>
+          <p class="form-hinweis">Wie wir Ihre Angaben verarbeiten, steht im <a href="datenschutz.html">Datenschutz</a>.</p>
         </div>
         <div class="status wide" id="status" role="status" tabindex="-1"></div>
       </form>
@@ -403,10 +406,8 @@
     <ul class="footer-links">
       <li><a href="impressum.html">Impressum</a></li>
       <li><a href="datenschutz.html">Datenschutz</a></li>
-      <li><button type="button" data-consent-open hidden>Cookie-Einstellungen</button></li>
     </ul>
   </div>
-  <p class="wrap footer-demo">Demo-Website. Anfragen werden nicht versendet.</p>
 </footer>
 
 <nav class="bar" aria-label="Schnellkontakt">

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://navido97.github.io/spiessmomente/sitemap.xml
+Sitemap: https://spiessmomente.de/sitemap.xml

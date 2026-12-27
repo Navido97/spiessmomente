@@ -72,7 +72,7 @@
   new ResizeObserver(resize).observe(canvas);
   reduced.addEventListener('change', run);
 
-  /* Formular: nur Prüfung im Browser, kein Versand, keine Speicherung */
+  /* Formular: Prüfung im Browser, Versand über Netlify Forms */
   const form = $('#formular');
   const f = form.elements;
   const status = $('#status');
@@ -81,7 +81,8 @@
     return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
   };
   f.datum.min = today();
-  $('[type=submit]', form).disabled = false;
+  const submit = $('[type=submit]', form);
+  form.noValidate = true; // eigene Fehlermeldungen; ohne JavaScript prüft der Browser
 
   const rules = {
     name: (v) => v ? '' : 'Bitte geben Sie Ihren Namen ein.',
@@ -121,7 +122,15 @@
     if (!started) { started = true; track('anfrage_start'); }
   });
 
-  form.addEventListener('submit', (e) => {
+  const showStatus = (title, text, error = false) => {
+    status.classList.toggle('status-fehler', error);
+    const strong = document.createElement('strong');
+    strong.textContent = title;
+    status.replaceChildren(strong, text);
+    status.focus();
+  };
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     status.textContent = '';
     const bad = Object.keys(rules).filter((name) => !check(name));
@@ -131,13 +140,31 @@
       f[bad[0]].focus();
       return;
     }
-    // Livebetrieb: erst nach erfolgreichem Versand auslösen. Keine persönlichen Angaben übergeben.
-    track('generate_lead', { paket: f.paket.value || 'keine Angabe', anlass: f.anlass.value || 'keine Angabe' });
-    form.reset();
-    const strong = document.createElement('strong');
-    strong.textContent = 'Demo: Ihre Anfrage wurde nicht versendet.';
-    status.append(strong);
-    status.focus();
+    if (submit.disabled) return;
+    // Ist der Kontakt eine E-Mail-Adresse, antwortet man in der Benachrichtigung direkt an den Kunden
+    const kontakt = f.kontakt.value.trim();
+    f.email.value = kontakt.includes('@') ? kontakt : '';
+    const daten = new URLSearchParams(new FormData(form));
+    if (!f.email.value) daten.delete('email');
+    submit.disabled = true;
+    submit.textContent = 'Wird gesendet …';
+    try {
+      const antwort = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: daten.toString()
+      });
+      if (!antwort.ok) throw new Error(String(antwort.status));
+      track('generate_lead', { paket: f.paket.value || 'keine Angabe', anlass: f.anlass.value || 'keine Angabe' });
+      form.reset();
+      mehr.open = false;
+      showStatus('Vielen Dank! Ihre Anfrage ist bei uns eingegangen.', 'Wir melden uns bei Ihnen.');
+    } catch {
+      showStatus('Ihre Anfrage konnte nicht gesendet werden.', 'Bitte versuchen Sie es noch einmal oder rufen Sie uns an: 0179 4798596', true);
+    } finally {
+      submit.disabled = false;
+      submit.textContent = 'Anfrage absenden';
+    }
   });
 
   /* Paket und Anlass vorauswählen */
