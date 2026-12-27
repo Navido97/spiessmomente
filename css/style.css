@@ -126,7 +126,11 @@ h1 .lead{display:block;margin-top:.9rem;font:400 1.25rem/1.35 Barlow,system-ui,s
 @media (hover:hover){.anlaesse a:hover{color:var(--orange);border-color:var(--orange)}}
 
 /* Ablauf: drei Schritte auf einem Spieß */
-.steps{position:relative;display:grid;gap:2.5rem;margin-top:3rem;counter-reset:s}
+.foto{width:100%;height:auto;object-fit:cover;border-radius:14px}
+.anlass-grid .foto{margin-top:1.5rem}
+.ablauf-grid{display:grid;gap:2.75rem;margin-top:2rem}
+.ablauf-grid .foto{aspect-ratio:6/5;object-position:50% 45%}
+.steps{position:relative;display:grid;gap:2.5rem;counter-reset:s}
 .steps::before{content:"";position:absolute;left:25px;top:-14px;bottom:-14px;width:6px;background:linear-gradient(to right,#8b817a,#f2ebe4,#8b817a);clip-path:polygon(50% 0,100% 14px,100% 100%,0 100%,0 14px)}
 .steps li{position:relative;padding-left:5rem;counter-increment:s}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--orange);color:var(--schwarz);font:700 2rem/1 var(--display)}
@@ -262,16 +266,15 @@ mark{background:var(--gold);color:var(--schwarz);padding:.1em .3em;border-radius
   .paket .btn{padding-inline:1.2rem}
   .paket-hot{grid-column:1/-1;grid-template-columns:2fr 3fr}
   .paket-hot>img{aspect-ratio:auto;contain:size}
-  .anlaesse{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem}
+  .anlaesse{align-content:center;display:grid;grid-template-columns:1fr 1fr;column-gap:2rem}
   .anlaesse a{font-size:2.6rem}
   .paket-hot .paket-text{padding:2.5rem}
   .paket-hot h3{font-size:3.6rem}
   .wahl{grid-template-columns:1fr 1fr;gap:2.5rem}
   .angebot-in{grid-template-columns:1.2fr 1fr;gap:3rem}
   .angebot img{width:100%;max-width:520px;justify-self:end}
-  .steps{grid-template-columns:repeat(3,1fr);gap:2rem}
-  .steps::before{left:-10px;right:-10px;top:25px;bottom:auto;width:auto;height:6px;background:linear-gradient(#8b817a,#f2ebe4,#8b817a);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%)}
-  .steps li{padding:5rem 0 0}
+  .ablauf-grid{grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+  .ablauf-grid .foto{aspect-ratio:auto}
   .footer-grid{grid-template-columns:2fr 1.4fr 1fr}
 }
 @media (min-width:1000px){

@@ -15,13 +15,12 @@ Dann http://localhost:8000 öffnen.
 
 ## Fehlende Dateien einsetzen
 
-In `index.html` nach `Platzhalter` und `HERO-VIDEO` suchen. Dort stehen die vorgesehenen Dateinamen und Beispielcode.
+In `index.html` nach `HERO-VIDEO` suchen. Dort stehen die vorgesehenen Dateinamen und Beispielcode.
 
 | Was | Ziel | Empfehlung |
 | --- | --- | --- |
 | Logo als Originaldatei | `assets/img/logo.webp` (aktuell Ausschnitt aus dem Flyer) | SVG oder PNG, mind. 600 px |
 | Hero-Video | `assets/video/hero.mp4` | ohne Ton, 8 bis 12 s, unter 4 MB |
-| Galerie | `galerie-1.webp`, `galerie.mp4` | 1200 px breit, unter 200 KB |
 
 Video komprimieren:
 
