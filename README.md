@@ -43,8 +43,7 @@ Die Farben aus Flyer und Logo stehen oben in `css/style.css`.
 
 1. Gewerbe anmelden, Impressum und Datenschutz rechtlich prüfen lassen.
 2. Einwilligung der abgebildeten Personen und Bildrechte klären.
-3. `noindex` in allen HTML-Dateien außer `danke.html` und in `netlify.toml` entfernen.
-4. Google Search Console einrichten und die Sitemap einreichen, Google-Unternehmensprofil mit Einzugsgebiet anlegen.
+3. Google Search Console einrichten und die Sitemap einreichen, Google-Unternehmensprofil mit Einzugsgebiet anlegen.
 
 Pakete und FAQ stehen in `index.html` doppelt: sichtbar und im Block `application/ld+json`. Änderungen immer an beiden Stellen machen.
 
